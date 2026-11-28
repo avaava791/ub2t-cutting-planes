@@ -6,6 +6,11 @@ authors:
 type: article
 date-released: 2026-11-29
 version: "0.1.0"
+doi: 10.5281/zenodo.24631672
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24631671
+    description: "Concept DOI (all versions)"
 license: CC-BY-4.0
 repository-code: "https://github.com/avaava791/ub2t-cutting-planes"
 keywords:

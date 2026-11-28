@@ -1,5 +1,7 @@
 # Cutting-planes refutations of random 3-CNF at density n^0.4 with product extension variables
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24631672.svg)](https://doi.org/10.5281/zenodo.24631672)
+
 A note on proof size in cutting planes (CP) for random 3-CNF.
 
 **Result.** Let F′ be a 3-CNF F extended by the AND y_ij = x_i x_j of every pair of
@@ -82,4 +84,4 @@ avaava791 (independent).
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff`. Archived on Zenodo: v0.1.0, DOI [10.5281/zenodo.24631672](https://doi.org/10.5281/zenodo.24631672) (all versions: [10.5281/zenodo.24631671](https://doi.org/10.5281/zenodo.24631671)).
