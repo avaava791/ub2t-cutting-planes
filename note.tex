@@ -1,0 +1,171 @@
+% Author: avaava791.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CP}{\mathrm{CP}}
+\title{Cutting-planes refutations of random 3-CNF at density $n^{0.4}$\\ with product extension variables}
+\author{avaava791}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F'$ be a 3-CNF $F$ extended by the AND $y_{ij}=x_ix_j$ of every pair of variables and the AND $\tau_C$ of the three variables of every clause $C$, each defined by its McCormick inequalities.
+We show (Theorem~\ref{thm:det}) that whenever $F$ carries a Feige--Kim--Ofek type witness with slack $\delta>0$, the system $F'$ has a cutting-planes refutation whose number of lines is bounded by an explicit polynomial in $n$, $d$ and $1/\delta$, where $d$ is the overlap of the witness.
+For random 3-CNF with $m=c\,n^{1.4}$ clauses and $c$ a sufficiently large constant, such witnesses exist with probability $1-o(1)$ and slack $\Theta(c\,n^{1.4})$ (Lemma~\ref{lem:scaling}); this uses only Lemma~B.6 of \cite{FKO06} and a norm bound for random matrices \cite{BvH16}. Hence these formulas have, with probability $1-o(1)$, cutting-planes refutations over $F'$ with $O(n^{7})$ lines and $O(\log n)$-bit coefficients (Theorem~\ref{thm:rand}).
+The square inequalities needed for the spectral part are derived inside cutting planes by Lemma~C, an $O(s^3)$-line derivation of the Boros--Hammer inequalities $\binom{\sum_iu_ix_i-a}{2}\ge 0$ from the McCormick axioms; the derivability statements of Lemma~C and of the case-split Lemma~S are formalized in Lean~4, while line counts and coefficient sizes are proved on paper.
+\textbf{Scope.} This is an upper bound on proof size in one proof system. It is not an algorithm (finding the witness is not known to be possible in polynomial time at this density) and it says nothing about $\mathrm{P}$ versus $\mathrm{NP}$.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+\paragraph{Setting.} Variables $x_1,\dots,x_n\in\{0,1\}$; for $i<j$ an extension variable $y_{ij}$; for each clause $C$ on variables $i_1<i_2<i_3$ an extension variable $\tau_C$.
+The axioms of $F'$ are: the box $0\le x_i\le 1$; the McCormick inequalities $y_{ij}\le x_i$, $y_{ij}\le x_j$, $y_{ij}\ge x_i+x_j-1$, $y_{ij}\ge 0$; the same four for $\tau_C=y_{i_1i_2}x_{i_3}$; and the clauses of $F$ as linear inequalities.
+Cutting planes ($\CP$) derives integer linear inequalities by addition, multiplication by nonnegative integers, and division by a positive integer dividing all variable coefficients, rounding the constant.
+The clauses of $F$ are pairwise distinct and each has three distinct variables, so $m\le 8\binom n3$.
+
+\paragraph{Witnesses.} Following \cite{FKO06} (in the form of \cite[Def.~4.5--4.6]{MT11}):
+$I=\sum_v|\mathrm{pos}_v-\mathrm{neg}_v|$ is the imbalance of $F$ ($\mathrm{pos}_v,\mathrm{neg}_v$ are the numbers of occurrences of $x_v$ and $\neg x_v$);
+$A\in\mathbb Z^{n\times n}$ is the symmetric matrix with zero diagonal and $A_{ij}=\sum_{C\ni i,j}\theta_i\theta_j$, where $\theta_i=\pm1$ is the sign of the literal of $x_i$ in $C$;
+$M_\Phi=-A/2$ is the matrix of \cite{FKO06} and $\lambda=\lambda_{\max}(M_\Phi)$ (the exact value).
+A witness is a family of $t$ inconsistent even sets of clauses (every variable occurs an even number of times, the number of negated literals is odd), each of $k$ clauses, in which every clause occurs at most $d$ times; thus $tk\le dm$.
+Each clause contributes a matrix of operator norm at most $1$ to $M_\Phi$, so $\lambda\le m\le 8\binom n3$.
+
+\paragraph{Parameters of the proof.} Given $\delta>0$, fix a rational $\lambda'$ with $\lambda\le\lambda'\le\lambda+\min(1,\delta/(2dn))$ and put $\lambda'_A=2\lambda'$; then $M'=\lambda'_A\mathrm{Id}+A\succeq0$ and $\operatorname{tr}M'=n\lambda'_A$. Let $\mu_{\max}=\lambda_{\max}(M')$, and
+\[K=\Big\lceil 4n^{2.5}\sqrt{\lambda'_A}\,d/\delta\Big\rceil+\Big\lceil\sqrt{n^3d/(2\delta)}\Big\rceil .\]
+For a spectral decomposition $M'=WW^{\mathsf T}$, $u_r$ is the $r$-th column of $\mathrm{round}(KW)$ and $s_r=\|u_r\|_1$ (the $s$ of Lemma~\ref{lem:C} for the weights $|u_r|$).
+
+\begin{theorem}[deterministic part]\label{thm:det}
+Assume $F$ carries a witness with
+\[ t\;\ge\; d\,(I+\lambda n)/2+\delta,\qquad \delta>0. \tag{H2$'$}\]
+Then $F'$ has a $\CP$ refutation with at most
+\[ 6K^3n^{2.5}\lambda'_A\sqrt{\mu_{\max}}+n^4+O(tk+m+n^2)\;\le\;6K^3n^3(\lambda'_A)^{3/2}+n^4+O(tk+m+n^2)\]
+lines, with coefficients of $O(\log(nd)+\log(1+1/\delta))$ bits. With the bounds $\mu_{\max}\le\operatorname{tr}M'=n\lambda'_A$, $\lambda'\le\lambda+1\le m+1$, $m\le 8\binom n3$ and $tk\le dm$, this is a polynomial in $n$, $d$ and $1/\delta$.
+\end{theorem}
+
+\begin{lemma}[witnesses at density $c\,n^{1.4}$]\label{lem:scaling}
+There are constants $c_1\ge1$ and $a_1,\kappa,f>0$ such that for every $c\ge c_1$ a random 3-CNF with $m=c\,n^{1.4}$ clauses (each clause drawn independently and uniformly, or a uniformly random set of $m$ distinct clauses) has, with probability $1-o(1)$, a witness with $d=\lceil f n^{0.2}\rceil$, $t\ge\lfloor c/c_1\rfloor a_1n^{1.4}$, $I\le 2n\sqrt\beta$ and $\|M_\Phi\|\le\kappa\sqrt\beta$ (in particular $\lambda\le\kappa\sqrt\beta$), where $\beta=m/n$ and $\kappa$ is an absolute constant. Consequently
+\[ t-d(I+\lambda n)/2\;\ge\;n^{1.4}\Big(\lfloor c/c_1\rfloor a_1-\tfrac{f(2+\kappa)}2\sqrt c\Big)-O(\sqrt c\,n^{1.2}),\]
+which is $\Theta(c\,n^{1.4})$ once $c\ge c^*:=\max\big(c_1,16(f(2+\kappa)c_1/a_1)^2\big)$; the ratio $t/[d(I+\lambda n)/2]$ is $\Omega(\sqrt c)$.
+\end{lemma}
+\begin{proof}[Proof outline] (Full proof, in Japanese: \texttt{docs/lemma\_D10prime\_ja.md}.)
+\emph{Base density.} By \cite[Lemma~B.6]{FKO06}, with probability $0.9+o(1)$ the hypergraph $H(n,n^{-1.6})$ has $\Omega(n^{1.4})$ distinct even subhypergraphs, each hyperedge lying in $O(n^{0.2})$ of them (part~(iii)). Having such a family is monotone, so this transfers to $m_1=c_1n^{1.4}$ independently drawn clauses. In the model with independent clauses the signs are independent of the hyperedges; for sets chosen from the hyperedges alone, the parity of negations of a set $E$ of clauses is a GF(2)-linear form in independent uniform bits, so for distinct sets these parities are pairwise independent and uniform, and Chebyshev's inequality keeps half of the sets up to $o(n^{1.4})$.
+\emph{Concentration.} The largest size $t_d$ of a family of inconsistent even sets with overlap at most $d$ changes by at most $d$ when one clause is replaced, so McDiarmid's inequality gives $\Pr[|t_d-\mathbb Et_d|\ge h]\le2\exp(-2h^2/(md^2))=e^{-\Omega(n)}$ for $h=\Theta(n^{1.4})$; with the median bound this gives $t_d\ge a_1n^{1.4}$ with probability $1-e^{-\Omega(n)}$.
+\emph{Blocks.} For $c\ge c_1$ split the clauses into $q=\lfloor c/c_1\rfloor$ independent blocks of $m_1$ clauses (and ignore the rest); the union bound over the $q$ blocks and the union of the families give $t\ge qa_1n^{1.4}$ with the same $d$, since the blocks use disjoint clauses.
+\emph{Imbalance.} $\mathbb E|\mathrm{pos}_v-\mathrm{neg}_v|\le\sqrt{3\beta}$ and $I$ changes by at most $6$ per clause, so $I\le 2n\sqrt\beta$ with probability $1-e^{-(2-\sqrt3)^2n/18}$.
+\emph{Spectrum.} In the model where each of the $8\binom n3$ clauses is included independently with probability $p=m/(8\binom n3)$, split $M_\Phi=M^{(12)}+M^{(13)}+M^{(23)}$ according to the positions of the two variables in the clause. The entries of each $M^{(\pi)}$ above the diagonal are independent (they depend on disjoint sets of clauses) and symmetric (flip the sign of one variable), with row variances summing to at most $2n^2p\le1.6\beta$; after truncation at $6$ clauses per entry, which changes nothing with probability $1-O(c^7n^{-2.2})$, they are bounded by $3$. By \cite[Cor.~3.12]{BvH16}, with its parameters set to $1/2$ and $C_0\sqrt{\log n}$, where $C_0$ is an absolute constant depending only on the constant $\tilde c_{1/2}$ there, $\|M^{(\pi)}\|\le3\sqrt{1.6\beta}+C_0\sqrt{\log n}$ with probability $1-n^{-3}$, so $\|M_\Phi\|\le12\sqrt\beta$ for large $n$. Conditioning on the number of clauses being $m$ (probability $\Omega(m^{-1/2})$, against a failure probability $O(c^7n^{-2.2})$) gives the model with $m$ distinct clauses; the model with independently drawn clauses follows by adding the probability $O(c^2n^{-0.2})$ of a repeated clause. This replaces \cite[Lemma~3.3]{FKO06}, whose proof in \cite[App.~A]{FKO06} is an outline citing \cite{FK81}; in its original form (as summarized in the survey \cite{Vu07}) that bound appears not to be sharp enough at this sparsity.
+\emph{Models.} Conditioning on distinct clauses (probability $1-O(c^2n^{-0.2})$) transfers all bounds to the model without repetitions.
+\end{proof}
+
+\begin{remark}[dependencies]\label{rem:dep}
+Lemma~\ref{lem:scaling} depends on \cite{FKO06} only through Lemma~B.6 (proved in Appendix~B there, probability $0.9+o(1)$), and on \cite[Cor.~3.12]{BvH16} for the spectral bound. It does not use Lemma~3.3, the Talagrand step of Corollary~3.5 or the observations of Section~3.1 of \cite{FKO06}, whose proofs are outlined or omitted there; the scaling in $c$ is proved directly by the block argument.
+\end{remark}
+\begin{remark}[two readings of \cite{FKO06}]
+Read literally, \cite[Thm.~3.1]{FKO06} (restated as \cite[Thm.~7.2]{MT11}) gives $k=O(n/\beta^2)$ and $d=O(k)$, which would make the ratio of the two sides of the witness inequality grow like $c^{5/2}$. The argument of \cite[\S3.1]{FKO06} keeps $d$ at its value for $\beta=n^{0.4}$ and yields growth $\sqrt c$; Lemma~\ref{lem:scaling} proves the latter form directly and does not use the former.
+\end{remark}
+
+\begin{theorem}[random 3-CNF]\label{thm:rand}
+For every constant $c\ge c^*$, a random 3-CNF with $m=\lfloor c\,n^{1.4}\rfloor$ clauses (in either model of Lemma~\ref{lem:scaling}) has, with probability $1-o(1)$, a $\CP$ refutation over $F'$ with $O(n^{7})$ lines and $O(\log n)$-bit coefficients.
+\end{theorem}
+\begin{proof}
+With probability $1-o(1)$ the clauses are distinct and Lemma~\ref{lem:scaling} gives (H2$'$) with $\delta$ equal to its lower bound, $\delta=\Theta(c\,n^{1.4})\ge1$, $d=\Theta(n^{0.2})$ and $\|M_\Phi\|\le\kappa\sqrt\beta=O(n^{0.2})$. Hence $\lambda'_A\le2\lambda+2=O(\sqrt\beta)$ and $\mu_{\max}=\lambda'_A-2\lambda_{\min}(M_\Phi)=O(\sqrt\beta)$. Then $K=O(n^{2.5}\beta^{1/4}d/\delta)+O(1)=O(n^{1.4})$, so the squares take $O(K^3n^{2.5}\beta^{3/4}+n^4)=O(n^{7})$ lines, and $tk+m+n^2\le dm+m+n^2=O(n^2)$. Since $d/\delta\le\mathrm{poly}(n)$, coefficients have $O(\log n)$ bits by Theorem~\ref{thm:det}.
+\end{proof}
+
+\begin{remark}[what this is not]
+(i) Not an algorithm: the witness is not known to be findable in polynomial time below $n^{1.5}$ clauses; deterministic polynomial-time refutation is known for $m\ge c\,n^{1.5}$ for random 3-SAT \cite{FO07} and for $m\ge\tilde O(n^{1.5})$ for general CSPs \cite{AOW15,GKM22}.
+(ii) No statement about $\mathrm{P}$ vs $\mathrm{NP}$ or about $\mathrm{NP}$ vs $\mathrm{coNP}$.
+(iii) A conditional consequence: if $\CP$ were weakly automatable, then random 3-CNF with $m=c\,n^{1.4}$ clauses, $c\ge c^*$, would have a deterministic polynomial-time refutation algorithm (apply the automating system to $F'$, which is computed from $F$ in polynomial time); for $m\ge c\,n^{1.4}$ it suffices to refute the subformula of the first $c\,n^{1.4}$ clauses. Weak automatability of $\CP$ is open; strong automatability is NP-hard \cite{GKMP20}.
+(iv) Feasible interpolation for $\CP$ does not apply: our refutations are not of a split formula $A(X,Y)\wedge B(X,Z)$ with the 3-CNF as common variables (as in \cite{Tza14}), but of a fixed $F'$.
+\end{remark}
+
+\section{Relation to known results}\label{sec:known}
+\begin{itemize}
+\item Polynomial-size witnesses at $m\ge c\,n^{1.4}$ exist with high probability \cite{FKO06}; \cite[Thm.~9.2]{GKM22} gives the threshold $n^{k/2-(k-2)/(2(k+2))}$ for random $k$-CSPs, which is $n^{1.4}$ for $k=3$, and $\tilde O(n^{1.4})$ for semirandom and smoothed 3-CSPs (proofs sketched there); neither gives a polynomial-time algorithm that finds them. The witnesses of \cite{GKM22} are not of the form (H2$'$), and we do not claim that Theorem~\ref{thm:det} applies to them.
+\item TC$^0$-Frege has polynomial-size refutations of random 3-CNF with $c\,n^{1.4}$ clauses with probability $1-o(1)$ \cite[Thm.~1]{MT11}, and \cite{MT11} conjecture that weaker systems achieve this up to quasipolynomial growth. $\CP$ with polynomially bounded coefficients is commonly regarded as simulated by TC$^0$-Frege (cf.\ \cite{BC96}; we did not locate an explicit statement there), and the extension variables of $F'$ can be replaced by the conjunctions they abbreviate; in that case Theorem~\ref{thm:rand} re-derives the upper bound of \cite{MT11} in a subsystem, the point being that the spectral part can be carried out with linear inequalities. We claim nothing for $\CP$ on $F$ itself.
+\item \cite{Tza14} formalizes the counting part of the FKO argument as the \emph{3XOR principle}, a family of formulas in which the 3-CNF itself is given by variables, and refutes it in polynomial size \cite[Thm.~2]{Tza14} in $R(\mathrm{quad})$, whose lines are disjunctions of quadratic equations and which \cite{Tza14} describes as a weak extension of cutting planes with small coefficients. By \cite[Thm.~1]{Tza14}, polynomial-size refutations of that principle in a system with feasible interpolation would yield a deterministic refutation algorithm at $n^{1.4}$ clauses. Our result is of a different kind: we refute each individual $F'$, with the witness built into the proof, and we do not refute the 3XOR principle in $\CP$. The spectral part of the FKO argument is not part of the 3XOR principle; it is handled in \cite{MT11} inside TC$^0$-Frege and here by the integer squares of Lemma~C.
+\item Spectral and sum-of-squares refutation at $m\gg n^{1.5}$ \cite{AOW15}. Extended-formulation lower bounds \cite[Thm.~1.2, Cor.~1.3]{BCR19} apply to random 3-SAT for densities $\Delta<n^{1/2-\epsilon}$, including $\Delta=c\,n^{0.4}$, but only to \emph{strong} refutation (certifying that at most a $1-\eta$ fraction of clauses can be satisfied); they do not concern the (weak) refutations of Theorem~\ref{thm:rand}, and a $\CP$ proof for one instance is not a single LP relaxation for all instances.
+\item The inequalities of Lemma~C are the Boros--Hammer inequalities \cite{BH93}; for $u=\mathbf 1_S$ they are Padberg's clique inequalities \cite{Pad89}, and for $|S|=3$, $a=1$ a triangle inequality. With Corollary~\ref{cor:C2}, every Boros--Hammer inequality with integer vector $v$ has a $\CP$ derivation from the McCormick and box inequalities with $O(\|v\|_1^3)$ lines; this is polynomial in $\|v\|_1$, not in the bit length of $v$. Chv\'atal--Gomory cuts for the Boolean quadric polytope: one round of rounding gives the triangle/odd-cycle inequalities \cite{BCH92}; CG rounding of Boros--Hammer inequalities \cite{DJKLM26}. Assuming the description of the first Chv\'atal closure of the Boolean quadric polytope of $K_s$ as the McCormick and triangle inequalities \cite{BCH92} (as stated in \cite{DPDG21}; we have not read \cite{BCH92} itself), the clique inequality $x(S)-y(E(S))\le1$ is not valid for the first closure when $s\ge4$: the point $x=\tfrac13\mathbf 1$, $y=0$ lies in it with value $s/3$; numerically, for $s=6$ it is not valid for the second closure either. Restricting to the face $y=0$ turns the McCormick inequalities into the edge relaxation of the stable set polytope of $K_s$ and the clique inequality into $x(S)\le1$; since Chv\'atal closures commute with faces, its rank there, which is known to grow logarithmically in $s$ \cite{CCH89}, would bound the rank in the Boolean quadric polytope from below (we have checked both facts only through citing papers). So Lemma~C does not seem to follow from a bound on the Chv\'atal rank. We did not find a polynomial-size $\CP$ derivation of all of these inequalities from McCormick axioms in the literature we could read; we make no novelty claim.
+\end{itemize}
+
+\section{Lemma S and Lemma C}\label{sec:lemmas}
+\begin{lemma}[S, case split]\label{lem:S}
+If $P+\alpha x_i\ge0$ and $P+\alpha'(1-x_i)\ge0$ are $\CP$-derivable ($\alpha,\alpha'\in\mathbb N$), then $P\ge0$ is derivable using $\min(\alpha,\alpha')$ rounds of combination and division.
+\end{lemma}
+\begin{lemma}[C, integer squares]\label{lem:C}
+For $u\in\mathbb N^n$, $s=\sum_iu_i$ and $a\in\mathbb Z$, the inequality
+\[T_a:=\sum_{i<j}u_iu_jy_{ij}+\sum_i\Big(\binom{u_i}2-au_i\Big)x_i+\binom{a+1}2\ge0,\]
+the linearization of $\binom{\sum_iu_ix_i-a}{2}\ge 0$ (equivalently $2T_a=\mathrm{lin}\big((S-a)(S-a-1)\big)$ with $S=\sum_iu_ix_i$), is $\CP$-derivable from the box and McCormick axioms, in $O(s^3)$ lines for $0\le a\le s$.
+For $a>s$ $O(1)$ more lines suffice, $T_a=T_s+(a-s)\sum_iu_i(1-x_i)+\binom{a-s+1}2$; for $a<0$ all coefficients of $T_a$ are nonnegative and $T_a$ is a nonnegative combination of axioms.
+Division is necessary: $T_1$ for $u=(1,1,1)$ fails at the LP point $x=\tfrac12$, $y=0$.
+\end{lemma}
+\begin{corollary}[C2, general signs]\label{cor:C2}
+For $v\in\mathbb Z^n$ the substitution $x_i\mapsto1-x_i$ for $v_i<0$ (with the induced substitution of $y_{ij}$) maps the box and McCormick axioms onto themselves and commutes with the $\CP$ rules; it maps $T_{a'}$ for $u=|v|$, $a'=a+\sum_{v_i<0}|v_i|$, to the linearization of $\binom{\sum_iv_ix_i-a}{2}\ge0$, with the same number of lines.
+\end{corollary}
+\paragraph{Formalization.} \texttt{LemmaC.lemmaS}, \texttt{LemmaC.lemmaC} and soundness \texttt{LemmaC.soundness} are proved in Lean~4 (toolchain \texttt{v4.37.0-rc1}, Mathlib), no \texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Line counts and coefficient sizes are proved on paper (Appendix~B). Table~\ref{tab:lean} maps statements to Lean names (namespace \texttt{LemmaC} unless stated; the standalone project is in \texttt{lean/}).
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}
+Statement & Lean name & File \\\hline
+system, soundness & \texttt{Derivable}, \texttt{soundness} & \texttt{LemmaC.lean}\\
+Lemma S & \texttt{lemmaS}, \texttt{lemmaS\_rounds} & \texttt{LemmaCS.lean}\\
+Lemma C (all $u$, all $a$) & \texttt{lemmaC} & \texttt{LemmaCGen.lean}\\
+division needed & \texttt{Audit2.T\_111\_1\_not\_noDiv} & \texttt{LemmaCAudit2.lean}\\
+clause identities & \texttt{UB1.id\_t}, \texttt{id\_z}, \texttt{id\_w} & \texttt{UB1.lean}\\
+ & \texttt{UB2Ident.id\_zLQ} & \texttt{UB2Flip.lean}\\
+parity rounding (integer part) & \texttt{UB1.U2\_int}, \texttt{U2\_round} & \texttt{UB1.lean}\\
+\end{tabular}
+\caption{Statements and their Lean counterparts.}\label{tab:lean}
+\end{table}
+
+\section{Assembly of Theorem~\ref{thm:det}}\label{sec:assembly}
+The detailed proofs referred to as Appendix~A (steps D1, D3--D6) and Appendix~B (Corollaries C2 and C3, steps D7--D9) are at present separate documents in Japanese, in the folder \texttt{docs/} of the repository; they will be translated and appended.
+Write $\ell\in\{0,1\}$ for literal values and $\sigma=2\ell-1$. For a clause $C$ let $t_C=\sum_{\ell\in C}\ell$ be the number of true literals, and $z_C=[t_C=2]$, $w_C=[t_C=3]$ as multilinear expressions in the variables of $F'$ (degree $\le 3$, hence linear in $x,y,\tau$).
+\begin{enumerate}
+\item \emph{Local facts} (Appendix A, D1). For every clause $C$, the inequalities $z_C\ge0$, $w_C\ge0$, $\pm[t_C=0]\ge0$ are $\CP$-derivable from the axioms of $F'$ on the seven variables of $C$, in $O(1)$ lines: Lemma~S splits on the three variables of $C$ (seven applications) and each leaf is a nonnegative integer combination of axioms, using a multiplier at most $13$. These facts are not consequences of the LP relaxation alone.
+\item \emph{Clause identities} (Lean: \texttt{UB1.id\_t}, \texttt{id\_z}, \texttt{id\_w}, \texttt{UB2Ident.id\_zLQ}). $t_C=1+z_C+2w_C-[t_C=0]$ and $2z_C=L_C-Q_C+6[t_C=0]$ with $L_C=\sum\sigma$, $Q_C=\sum_{i<j}\sigma_i\sigma_j$ over the literals of $C$; pointwise agreement on $\{0,1\}^3$ gives equality of multilinear forms.
+\item \emph{One rounding per even set} (D3). For an inconsistent even set $E$, the row $\sum_{C\in E}(t_C-1-2w_C)\ge0$ has even variable coefficients and odd constant; dividing by 2 and adding $[t_C=0]\ge0$ (that is, $\prod_{\ell\in C}(1-\ell)\ge0$) for $C\in E$ gives $\sum_{C\in E}z_C\ge1$ in $O(|E|)$ lines.
+\item \emph{Overlap} (D4). Summing over the witness, $t\le d\sum_Cz_C$.
+\item \emph{Spectral bound} (D5, D7, D8). With $L=\sum_CL_C$ and $Q=\sum_CQ_C$, $\sum_C z_C=(L-Q)/2$ up to the $[t_C=0]$ terms, $L\le I$ from the box axioms, and $Q=-\sigma^{\mathsf T}M_\Phi\sigma$. Corollary~C3 (Appendix~B, D8) derives $-Q\le\lambda'n+\varepsilon/2$ with $\varepsilon=\delta/d$: with $M'=WW^{\mathsf T}$ and $u_r$ as in the Setting, each square $(u_r\cdot\sigma)^2\ge s_r\bmod 2$ is derived by Corollary~\ref{cor:C2}, and the error $R=M'-\mathrm{round}(KW)\mathrm{round}(KW)^{\mathsf T}/K^2$ is bounded by the McCormick axioms, using $\sum_{i,j}|R_{ij}|\le n^{2.5}\sqrt{\lambda'_A}/K+n^3/(4K^2)$; the choice of $K$ makes $\sum_{i,j}|R_{ij}|\le3\varepsilon/4$, and the error enters $-Q$ with the factor $1/2$, so it contributes at most $\varepsilon/2$.
+\item \emph{Contradiction} (D6). With $\lambda\le\lambda'\le\lambda+\min(1,\delta/(2dn))$, (H2$'$) gives a final row with negative constant.
+\end{enumerate}
+\emph{Size.} Steps 1--4 and 6 take $O(tk+m+n)$ lines. A square with $s_r\ge2$ takes at most $s_r^3/6+3s_r^2/2+s_r/2+3\le1.5\,s_r^3$ lines (Appendix B, D9), and $\sum_rs_r^3\le4K^3n^{1.5}\sum_r\mu_r^{3/2}+n^4/2\le4K^3n^{2.5}\lambda'_A\sqrt{\mu_{\max}}+n^4/2$, using $\|u_r\|_1\le K\sqrt n\|w_r\|_2+n/2$, $\|w_r\|_2^2=\mu_r$ and $\sum_r\mu_r=\operatorname{tr}M'=n\lambda'_A$. This gives the bound of Theorem~\ref{thm:det}; no assumption on $\mu_{\max}$ is needed for polynomiality, and for random formulas $\mu_{\max}=O(\sqrt\beta)$ follows from the operator-norm bound of Lemma~\ref{lem:scaling}.
+
+\section{Computations}\label{sec:numerics}
+\begin{itemize}
+\item VeriPB accepted the full chain (parts 1 and 2) as $\CP$ derivations over $F'$ for random 3-CNF with $n\le 20$ (up to $4.6\times10^5$ lines); negative controls were rejected. At these sizes (H2$'$) fails for random formulas, so the chain does not end in a contradiction.
+\item On planted formulas for which (H2$'$) holds at small $n$ (all eight sign patterns on some triples of variables, which contribute nothing to $A$ and $I$, plus a few random clauses; witnesses are pairs of clauses inside a block), VeriPB accepted the complete refutation down to $0\ge1$ for $n=3,\dots,8$ ($6.7\times10^3$ to $4.8\times10^4$ lines); proofs with a miscounted witness or a wrong final reference were rejected.
+\item Lemma~C derivations for $s\le 60$: 21/21 accepted by VeriPB; growth exponent 1.9--2.8 in $s$ (measured for an equivalent dynamic-programming construction, not for the one extracted from the Lean proof).
+\item Solvers do not find such proofs: RoundingSat (with SoPlex) on $F$, on $F'$ with clausal or pseudo-Boolean AND definitions, and on $F'$ with linearized clauses, $n\le 200$: division is used outside the root LP only in the last encoding, and proof growth is not smaller than on $F$. A greedy search for witnesses at $m=c\,n^{1.4}$, $n\le300$, found none.
+\end{itemize}
+
+\section{Open questions}
+Weak automatability of $\CP$; $\CP$ over $F'$ below $n^{1.4}$; $\CP$ without extension variables at $n^{1.4}$; the explicit value of the constant $c^*$ in Lemma~\ref{lem:scaling}.
+
+\section*{Use of AI}
+The arguments, code and this note were developed with Claude (Anthropic): a chat model for the theory and Claude Code for computations and Lean. Each proof was checked by a separate model instance that had not seen its construction. Some of the final rewording (for example the presentation of the spectral step of Lemma~\ref{lem:scaling}) and the remarks on the Chv\'atal rank in Section~\ref{sec:known} were checked only by a read-through. Derivations were machine-checked with VeriPB on small instances, and Lemmas~S and~C are formalized in Lean. No human expert has refereed the note; the remaining dependencies on the literature are listed in Remark~\ref{rem:dep}.
+
+\begin{thebibliography}{99}
+\bibitem{FKO06} U.~Feige, J.~H.~Kim, E.~Ofek. Witnesses for non-satisfiability of dense random 3CNF formulas. FOCS 2006, pp.~497--508. DOI 10.1109/FOCS.2006.78.
+\bibitem{MT11} S.~M\"uller, I.~Tzameret. Short propositional refutations for dense random 3CNF formulas. LICS 2012, pp.~501--510; Ann.\ Pure Appl.\ Logic 165(12):1864--1918, 2014; arXiv:1101.3970.
+\bibitem{GKM22} V.~Guruswami, P.~K.~Kothari, P.~Manohar. Algorithms and certificates for Boolean CSP refutation: smoothed is no harder than random. STOC 2022, pp.~678--689; arXiv:2109.04415.
+\bibitem{Tza14} I.~Tzameret. Sparser random 3SAT refutation algorithms and the interpolation problem. ICALP 2014, LNCS, pp.~1015--1026; arXiv:1305.0948.
+\bibitem{BvH16} A.~S.~Bandeira, R.~van Handel. Sharp nonasymptotic bounds on the norm of random matrices with independent entries. Ann.\ Probab.\ 44(4):2479--2506, 2016. DOI 10.1214/15-AOP1025; arXiv:1408.6185.
+\bibitem{FK81} Z.~F\"uredi, J.~Koml\'os. The eigenvalues of random symmetric matrices. Combinatorica 1(3):233--241, 1981.
+\bibitem{Vu07} V.~H.~Vu. Random discrete matrices. Survey, arXiv:math/0611321.
+\bibitem{FO07} U.~Feige, E.~Ofek. Easily refutable subformulas of large random 3CNF formulas. Theory Comput.\ 3:25--43, 2007.
+\bibitem{BC96} S.~Buss, P.~Clote. Cutting planes, connectivity, and threshold logic. Arch.\ Math.\ Logic 35(1):33--62, 1996. DOI 10.1007/BF01845704.
+\bibitem{AOW15} S.~R.~Allen, R.~O'Donnell, D.~Witmer. How to refute a random CSP. arXiv:1505.04383.
+\bibitem{BCR19} J.~Brown-Cohen, P.~Raghavendra. Extended formulation lower bounds for refuting random CSPs. SODA 2020, pp.~305--324; arXiv:1911.02911.
+\bibitem{GKMP20} M.~G\"o\"os, S.~Koroth, I.~Mertz, T.~Pitassi. Automating cutting planes is NP-hard. STOC 2020; arXiv:2004.08037.
+\bibitem{BCH92} E.~Boros, Y.~Crama, P.~L.~Hammer. Chv\'atal cuts and odd cycle inequalities in quadratic 0--1 optimization. SIAM J.\ Discrete Math.\ 5(2):163--177, 1992. DOI 10.1137/0405014.
+\bibitem{BH93} E.~Boros, P.~L.~Hammer. Cut-polytopes, Boolean quadric polytopes and nonnegative quadratic pseudo-Boolean functions. Math.\ Oper.\ Res.\ 18(1):245--253, 1993.
+\bibitem{Pad89} M.~Padberg. The Boolean quadric polytope: some characteristics, facets and relatives. Math.\ Programming 45(1--3):139--172, 1989.
+\bibitem{DPDG21} A.~Del Pia, S.~Di Gregorio. Chv\'atal rank in binary polynomial optimization. INFORMS J.\ Optim.\ 3(4):315--349, 2021. DOI 10.1287/ijoo.2019.0049.
+\bibitem{CCH89} V.~Chv\'atal, W.~Cook, M.~Hartmann. On cutting-plane proofs in combinatorial optimization. Linear Algebra Appl.\ 114/115:455--499, 1989.
+\bibitem{DJKLM26} S.~S.~Dey, N.~Jiang, A.~M.~Kazachkov, A.~Lodi, G.~Mu\~noz. Chv\'atal--Gomory rounding of eigenvector inequalities for QCQPs. arXiv:2604.00932.
+\end{thebibliography}
+\end{document}

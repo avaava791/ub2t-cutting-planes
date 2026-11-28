@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you refer to this note, please cite it as below."
+title: "Cutting-planes refutations of random 3-CNF at density n^0.4 with product extension variables"
+authors:
+  - alias: avaava791
+type: article
+date-released: 2026-11-29
+version: "0.1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/avaava791/ub2t-cutting-planes"
+keywords:
+  - cutting planes
+  - proof complexity
+  - random 3-SAT
+  - Boros-Hammer inequalities
+  - Lean 4
