@@ -1,6 +1,6 @@
 # Cutting-planes refutations of random 3-CNF at density n^0.4 with product extension variables
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24631672.svg)](https://doi.org/10.5281/zenodo.24631672)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641585.svg)](https://doi.org/10.5281/zenodo.24641585)
 
 A note on proof size in cutting planes (CP) for random 3-CNF.
 
@@ -87,4 +87,4 @@ avaava791 (independent).
 
 ## Citation
 
-See `CITATION.cff`. Archived on Zenodo: v0.1.0, DOI [10.5281/zenodo.24631672](https://doi.org/10.5281/zenodo.24631672) (all versions: [10.5281/zenodo.24631671](https://doi.org/10.5281/zenodo.24631671)).
+See `CITATION.cff`. Archived on Zenodo: this version (v0.2.0), DOI [10.5281/zenodo.24641585](https://doi.org/10.5281/zenodo.24641585); all versions, DOI [10.5281/zenodo.24631671](https://doi.org/10.5281/zenodo.24631671) (v0.1.0: [10.5281/zenodo.24631672](https://doi.org/10.5281/zenodo.24631672)).
