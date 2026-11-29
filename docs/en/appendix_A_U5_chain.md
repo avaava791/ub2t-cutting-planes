@@ -6,7 +6,7 @@ Author: avaava791.
 
 ## §0 Notation and conventions (common to all parts)
 
-**The formula F**: variables x_1, …, x_n and m clauses. Each clause C has three distinct variables v_1 < v_2 < v_3 (inside a clause they are also written a < b < d; in the note, i₁ < i₂ < i₃) and signs s_{C,i} ∈ {±1} (+1 is positive). The clauses are pairwise distinct (what D1–D6 actually use is only "the three variables of a clause are distinct". The model of MT Definition 2.2 draws from the 2³·C(n,3) clauses, so this always holds in the model).
+**The formula F**: variables x_1, …, x_n and m clauses. Each clause C has three distinct variables v_1 < v_2 < v_3 (inside a clause they are also written a < b < d [TN: in the note, i₁ < i₂ < i₃]) and signs s_{C,i} ∈ {±1} (+1 is positive). The clauses are pairwise distinct (what D1–D6 actually use is only "the three variables of a clause are distinct". The model of MT Definition 2.2 draws from the 2³·C(n,3) clauses, so this always holds in the model).
 
 **Literal values are 0/1**: ℓ_{C,i} := x_{v_i} (positive), 1 − x_{v_i} (negative). This is different from a ±1-valued ℓ; the ±1 value is written σ_{C,i} := 2ℓ_{C,i} − 1. The ±1 value of a variable is σ_v := 2x_v − 1, and σ_{C,i} = s_{C,i}·σ_{v_i}.
 

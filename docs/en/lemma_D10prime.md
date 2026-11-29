@@ -11,7 +11,7 @@ Author: avaava791.
 - Notation: β := m/n. m = c·n^{1.4} (β = c·n^{0.4}).
 
 ## Claim
-There are constants c₁ ≥ 1 and a₁, κ, f > 0 with the following property. When c ≥ c₁ is an integer multiple c = L·c₁ of c₁ (for general c see the note (iv)), a random 3-CNF F with m = c·n^{1.4} clauses in Model R or Model D, with probability 1 − o(1),
+There are constants c₁ ≥ 1 and a₁, κ, f > 0 with the following property. When c ≥ c₁ is an integer multiple c = L·c₁ of c₁ (for general c see (iv) below), a random 3-CNF F with m = c·n^{1.4} clauses in Model R or Model D, with probability 1 − o(1),
 - (i) has a family of inconsistent even sets of size t ≥ L·a₁·n^{1.4} in which **every clause occurs at most d := ⌈f·n^{0.2}⌉ times** (probability 1 − L·e^{−Ω(n)} − o(1));
 - (ii) satisfies I ≤ 2n√β (probability 1 − e^{−θ²n/18}, θ := 2 − √3);
 - (iii) satisfies ‖M_Φ‖_op ≤ κ·√β, in particular λ := λ_max(M_Φ) ≤ κ·√β (probability 1 − o(1); derived by us from Bandeira–van Handel Corollary 3.12; κ = 12 is an absolute constant);
@@ -82,7 +82,7 @@ For Model R: Model R conditioned on "the clauses are distinct" is Model D, so P_
 - Note: λ changes by at most 1 when one clause is added or removed, and by at most 2 when one is replaced, but with McDiarmid the deviation is of order √m, larger than O(√β), so it cannot be used for concentration (we use the concentration of Corollary 3.12 above).
 
 **Dependencies**: step 6 does not depend on FKO Lemma 3.3. **The only dependence on FKO is Lemma B.6** (proved in Appendix B of FKO; FKO p. 17, pp. 20–21).
-**By-product**: the operator norm ‖M_Φ‖_op ≤ κ√β. μ_max = λ′_A + λ_max(A) = λ′_A − 2λ_min(M_Φ) ≤ λ′_A + 2κ√β = O(√β). In this case the number of lines of the squares becomes (in the form of a power of n) O(n⁷) (Theorem 2 of `statement_final.md`) (no lower bound on λ is needed; to write it in the γ-form as O(n⁷/γ³) one would also need λ = Ω(√β)).
+**By-product**: the operator norm ‖M_Φ‖_op ≤ κ√β. μ_max = λ′_A + λ_max(A) = λ′_A − 2λ_min(M_Φ) ≤ λ′_A + 2κ√β = O(√β). In this case the number of lines of the squares becomes (in the form of a power of n) O(n⁷) (Theorem 2 of `statement_final_ja.md` [TN: English translation `docs/en/statement_final.md`; Theorem 5 of the note]) (no lower bound on λ is needed; to write it in the γ-form as O(n⁷/γ³) one would also need λ = Ω(√β)).
 
 ### Step 7: combining
 All events of steps 4–6 occur with probability 1 − 2L·e^{−Ω(n)} − e^{−θ²n/18} − o(1) = 1 − o(1) (L is a constant). Then d = ⌈f·n^{0.2}⌉ ≤ f·n^{0.2} + 1, and
