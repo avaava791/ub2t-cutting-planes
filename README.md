@@ -29,9 +29,9 @@ O(s³)-line derivation of the Boros–Hammer inequalities from the McCormick axi
 ## Contents
 
 - `note.tex`, `note.pdf`: the note (English). Build: `tectonic note.tex`
-- `docs/en/` (English translations) and `docs/` (the originals, in Japanese). The detailed
-  proofs of the appendices; the mathematics of the translations is unchanged and the
-  symbols follow `note.tex`.
+- `docs/en/` (English translations) and `docs/` (the originals, in Japanese). They contain
+  the statement, the proof of Lemma D10′ and Appendices A and B; the mathematics of the
+  translations is unchanged and the symbols follow `note.tex`.
   - `statement_final.md` (`statement_final_ja.md`): the statement of Theorem 1, Lemma D10′
     and Theorem 2, with the list of dependencies
   - `lemma_D10prime.md` (`lemma_D10prime_ja.md`): full proof of the probabilistic part
