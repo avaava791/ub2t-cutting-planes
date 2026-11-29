@@ -29,13 +29,16 @@ O(s³)-line derivation of the Boros–Hammer inequalities from the McCormick axi
 ## Contents
 
 - `note.tex`, `note.pdf`: the note (English). Build: `tectonic note.tex`
-- `docs/` (Japanese). **The detailed proofs of the appendices are in Japanese**; an English
-  translation is planned.
-  - `statement_final_ja.md`: the statement of Theorem 1, Lemma D10′ and Theorem 2,
-    with the list of dependencies
-  - `lemma_D10prime_ja.md`: full proof of the probabilistic part (Lemma D10′)
-  - `appendix_A_U5_chain_ja.md`, `appendix_B_squares_ja.md`: detailed proofs of the
-    deterministic part (Appendices A and B of the note)
+- `docs/en/` (English translations) and `docs/` (the originals, in Japanese). The detailed
+  proofs of the appendices; the mathematics of the translations is unchanged and the
+  symbols follow `note.tex`.
+  - `statement_final.md` (`statement_final_ja.md`): the statement of Theorem 1, Lemma D10′
+    and Theorem 2, with the list of dependencies
+  - `lemma_D10prime.md` (`lemma_D10prime_ja.md`): full proof of the probabilistic part
+    (Lemma D10′)
+  - `appendix_A_U5_chain.md`, `appendix_B_squares.md` (`appendix_A_U5_chain_ja.md`,
+    `appendix_B_squares_ja.md`): detailed proofs of the deterministic part (Appendices A
+    and B of the note)
 - `lean/`: a standalone Lean 4 + Mathlib project (library `UB2T`, 10 files)
   - Lemma S (`LemmaC.lemmaS`, `LemmaC.lemmaS_rounds`), Lemma C (`LemmaC.lemmaC`),
     soundness (`LemmaC.soundness`), the clause identities (`UB1.id_t`, `UB1.id_z`,

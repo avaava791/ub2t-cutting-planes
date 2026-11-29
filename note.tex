@@ -53,7 +53,7 @@ There are constants $c_1\ge1$ and $a_1,\kappa,f>0$ such that for every $c\ge c_1
 \[ t-d(I+\lambda n)/2\;\ge\;n^{1.4}\Big(\lfloor c/c_1\rfloor a_1-\tfrac{f(2+\kappa)}2\sqrt c\Big)-O(\sqrt c\,n^{1.2}),\]
 which is $\Theta(c\,n^{1.4})$ once $c\ge c^*:=\max\big(c_1,16(f(2+\kappa)c_1/a_1)^2\big)$; the ratio $t/[d(I+\lambda n)/2]$ is $\Omega(\sqrt c)$.
 \end{lemma}
-\begin{proof}[Proof outline] (Full proof, in Japanese: \texttt{docs/lemma\_D10prime\_ja.md}.)
+\begin{proof}[Proof outline] (Full proof: \nolinkurl{docs/en/lemma_D10prime.md} (English translation) and \nolinkurl{docs/lemma_D10prime_ja.md} (original, in Japanese).)
 \emph{Base density.} By \cite[Lemma~B.6]{FKO06}, with probability $0.9+o(1)$ the hypergraph $H(n,n^{-1.6})$ has $\Omega(n^{1.4})$ distinct even subhypergraphs, each hyperedge lying in $O(n^{0.2})$ of them (part~(iii)). Having such a family is monotone, so this transfers to $m_1=c_1n^{1.4}$ independently drawn clauses. In the model with independent clauses the signs are independent of the hyperedges; for sets chosen from the hyperedges alone, the parity of negations of a set $E$ of clauses is a GF(2)-linear form in independent uniform bits, so for distinct sets these parities are pairwise independent and uniform, and Chebyshev's inequality keeps half of the sets up to $o(n^{1.4})$.
 \emph{Concentration.} The largest size $t_d$ of a family of inconsistent even sets with overlap at most $d$ changes by at most $d$ when one clause is replaced, so McDiarmid's inequality gives $\Pr[|t_d-\mathbb Et_d|\ge h]\le2\exp(-2h^2/(md^2))=e^{-\Omega(n)}$ for $h=\Theta(n^{1.4})$; with the median bound this gives $t_d\ge a_1n^{1.4}$ with probability $1-e^{-\Omega(n)}$.
 \emph{Blocks.} For $c\ge c_1$ split the clauses into $q=\lfloor c/c_1\rfloor$ independent blocks of $m_1$ clauses (and ignore the rest); the union bound over the $q$ blocks and the union of the families give $t\ge qa_1n^{1.4}$ with the same $d$, since the blocks use disjoint clauses.
@@ -122,7 +122,7 @@ parity rounding (integer part) & \texttt{UB1.U2\_int}, \texttt{U2\_round} & \tex
 \end{table}
 
 \section{Assembly of Theorem~\ref{thm:det}}\label{sec:assembly}
-The detailed proofs referred to as Appendix~A (steps D1, D3--D6) and Appendix~B (Corollaries C2 and C3, steps D7--D9) are at present separate documents in Japanese, in the folder \texttt{docs/} of the repository; they will be translated and appended.
+The detailed proofs referred to as Appendix~A (steps D1, D3--D6) and Appendix~B (Corollaries C2 and C3, steps D7--D9) are separate documents in the repository: English translations in \nolinkurl{docs/en/} (\nolinkurl{appendix_A_U5_chain.md}, \nolinkurl{appendix_B_squares.md}) and the originals, in Japanese, in \nolinkurl{docs/}.
 Write $\ell\in\{0,1\}$ for literal values and $\sigma=2\ell-1$. For a clause $C$ let $t_C=\sum_{\ell\in C}\ell$ be the number of true literals, and $z_C=[t_C=2]$, $w_C=[t_C=3]$ as multilinear expressions in the variables of $F'$ (degree $\le 3$, hence linear in $x,y,\tau$).
 \begin{enumerate}
 \item \emph{Local facts} (Appendix A, D1). For every clause $C$, the inequalities $z_C\ge0$, $w_C\ge0$, $\pm[t_C=0]\ge0$ are $\CP$-derivable from the axioms of $F'$ on the seven variables of $C$, in $O(1)$ lines: Lemma~S splits on the three variables of $C$ (seven applications) and each leaf is a nonnegative integer combination of axioms, using a multiplier at most $13$. These facts are not consequences of the LP relaxation alone.
